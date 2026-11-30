@@ -108,7 +108,7 @@ footer{padding-block:0 40px;text-align:center;color:var(--muted);font-size:.82re
 
   <section class="card">
     <h2>Send it in</h2>
-    <p class="note">This page doesn't send anything by itself. Tap Send on WhatsApp, then pick your manager's chat. Or copy the message and paste it wherever you normally message them.</p>
+    <p class="note">This page doesn't send anything by itself. Tap Send on WhatsApp and it opens a chat with Ash, message ready to go. Or copy the message and paste it wherever you normally message them.</p>
     <p class="err" id="err" role="alert"></p>
     <pre id="preview">Pick your name and answer each day to see your message here.</pre>
     <div class="actions">
@@ -122,6 +122,8 @@ footer{padding-block:0 40px;text-align:center;color:var(--muted);font-size:.82re
 
 <script>
 /* ===== Edit the bits in this block to change the content ===== */
+// WhatsApp number replies are sent to (country code, no + or spaces).
+const WHATSAPP="447436658055";
 const STAFF=["Koey","Zayne","Harley","Nour","Anisa","Danilo","Charlotte","Alice","Jason","Hong","Junior","Rohith","Shui","Yash","Rowan","Biliget"];
 // Add your own photos: copy them into the images folder and change src and caption below.
 const PHOTOS=[
@@ -261,7 +263,7 @@ function build(){
   $("err").textContent=!name?"Choose your name first.":missing?missing+" day"+(missing>1?"s":"")+" still to answer.":"";
   $("done").textContent=ready?THANKS:"";
   $("wa").setAttribute("aria-disabled",ready?"false":"true");
-  $("wa").href=ready?"https://wa.me/?text="+encodeURIComponent(msg):"#";
+  $("wa").href=ready?"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg):"#";
   return {msg,ready};
 }
 document.addEventListener("input",build);document.addEventListener("change",build);
