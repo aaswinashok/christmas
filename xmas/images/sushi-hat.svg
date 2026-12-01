@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Two sushi rolls, one in a tiny Santa hat">
+  <rect width="400" height="300" fill="#2a1620"/>
+  <g fill="#fff" opacity=".8"><circle cx="50" cy="50" r="3"/><circle cx="340" cy="40" r="2"/><circle cx="370" cy="120" r="3"/><circle cx="30" cy="200" r="2"/><circle cx="200" cy="25" r="2"/></g>
+  <ellipse cx="200" cy="250" rx="170" ry="26" fill="#17090f"/>
+  <g>
+    <ellipse cx="130" cy="200" rx="62" ry="50" fill="#1d2b22"/>
+    <ellipse cx="130" cy="200" rx="52" ry="40" fill="#f6f1e7"/>
+    <ellipse cx="130" cy="200" rx="22" ry="17" fill="#ff7a59"/>
+    <circle cx="116" cy="188" r="3" fill="#6bbd5b"/>
+  </g>
+  <g>
+    <ellipse cx="275" cy="190" rx="62" ry="50" fill="#1d2b22"/>
+    <ellipse cx="275" cy="190" rx="52" ry="40" fill="#f6f1e7"/>
+    <ellipse cx="275" cy="190" rx="22" ry="17" fill="#8fd16a"/>
+    <path d="M232 172c6-46 44-70 90-62-6 30-28 56-90 62z" fill="#e23b32"/>
+    <path d="M228 170c14-6 68-10 98 4-6 14-30 18-52 16s-48-6-46-20z" fill="#fff"/>
+    <circle cx="322" cy="108" r="12" fill="#fff"/>
+  </g>
+  <g stroke="#e8c27a" stroke-width="6" stroke-linecap="round"><path d="M40 120l120 90"/><path d="M52 108l120 90"/></g>
+  <path d="M338 252c20-6 36 6 36 6s-6 12-22 14" fill="#6bbd5b" opacity=".0"/>
+</svg>

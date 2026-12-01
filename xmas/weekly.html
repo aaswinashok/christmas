@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maki &amp; Ramen Weekly Availability</title>
+<meta name="description" content="Tell us when you can work next week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: noren-curtain header, a strip of photos, one card per week, then the send card. Phone first. */
+:root{
+  --bg:#f4f0ea; --card:#ffffff; --fg:#1c1b1a; --muted:#6a645e; --line:#e1dbd2;
+  --accent:#c9302a; --accent-fg:#ffffff; --field:#faf8f4; --free:#1d7a4a; --off:#a3322c; --hrs:#8f6200;
+  --hero:#16233a; --hero-fg:#fdf6e8; --gold:#f2c36b;
+  --display:'Dela Gothic One','Arial Black',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1522; --card:#17202f; --fg:#f2ece2; --muted:#a1a9b6; --line:#2a3548;
+  --accent:#ff6a5f; --accent-fg:#1c0b0a; --field:#111a29; --free:#62d199; --off:#ff9a92; --hrs:#efc15e;
+  --hero:#0a1120; --hero-fg:#fdf6e8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1522; --card:#17202f; --fg:#f2ece2; --muted:#a1a9b6; --line:#2a3548;
+  --accent:#ff6a5f; --accent-fg:#1c0b0a; --field:#111a29; --free:#62d199; --off:#ff9a92; --hrs:#efc15e;
+  --hero:#0a1120; --hero-fg:#fdf6e8; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:620px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{background:var(--hero);color:var(--hero-fg);padding-block:28px 34px;position:relative}
+header.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 28px,transparent 28px 34px)}
+.brand{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.08;margin:0;text-wrap:balance}
+.lede{margin:12px 0 0;color:#dfd8c9;max-width:46ch}
+.ticker{margin:18px 0 0;padding:10px 12px;border:1px dashed rgba(242,195,107,.5);border-radius:8px;color:var(--gold);font-size:.92rem;min-height:3.4em}
+main{display:flex;flex-direction:column;gap:20px;padding-block:22px 56px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photos figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
+.photos figcaption{font-size:.76rem;color:var(--muted);line-height:1.3}
+@media (max-width:460px){.photos{grid-template-columns:1fr 1fr}.photos figure:nth-child(3){grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
+h2{font-family:var(--display);font-weight:400;font-size:1.15rem;margin:0}
+.wk{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wk span{color:var(--muted);font-size:.85rem}
+label{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+select,input[type=time],input[type=text],textarea{width:100%;font:inherit;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 11px;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+.day{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dn{font-weight:700}
+.quip{font-size:.85rem;color:var(--muted);margin:0}
+.reply{font-size:.85rem;margin:0;min-height:1.2em;font-weight:500}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.times[hidden]{display:none}
+.closed{background:repeating-linear-gradient(135deg,transparent 0 10px,var(--line) 10px 11px);border-radius:8px;padding:12px;color:var(--muted)}
+.state{font-size:.8rem;font-weight:700}
+.tag-free{color:var(--free)}.tag-off{color:var(--off)}.tag-hrs{color:var(--hrs)}
+.check{display:flex;gap:10px;align-items:center;font-size:.95rem}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.hi{margin:0;font-weight:600;min-height:1.5em}
+button,a.btn{font:inherit;font-weight:700;border-radius:10px;min-height:48px;padding:0 18px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+a.btn{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+a.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.actions>*{flex:1 1 190px}
+pre{white-space:pre-wrap;word-break:break-word;font-family:var(--body);font-size:.9rem;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:360px;overflow:auto}
+.err{color:var(--off);font-size:.88rem;min-height:1.3em;margin:0}
+.note{font-size:.85rem;color:var(--muted);margin:0}
+footer{padding-block:0 40px;text-align:center;color:var(--muted);font-size:.82rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.ticker{transition:opacity .4s}.ticker.fade{opacity:0}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <p class="brand">Maki &amp; Ramen Leicester</p>
+  <h1>When can you work next week?</h1>
+  <p class="lede">Pick the week, answer seven days, send it. Takes a minute. Ignoring it means the rota decides for you, and the rota has opinions.</p>
+  <p class="ticker" id="ticker" aria-live="off"></p>
+</div></header>
+
+<div class="wrap"><main>
+  <section class="photos" id="photos" aria-label="Photos"></section>
+
+  <section class="card">
+    <div>
+      <label for="who">Your name</label>
+      <select id="who"><option value="">Choose your name</option></select>
+    </div>
+    <div id="otherWrap" hidden>
+      <label for="other">Type your name</label>
+      <input type="text" id="other" autocomplete="name">
+    </div>
+    <p class="hi" id="hi"></p>
+  </section>
+
+  <section class="card"><div><label for="wkpick">Which week?</label><select id="wkpick"></select></div></section>
+
+  <div id="weeks" style="display:flex;flex-direction:column;gap:20px"></div>
+
+  <section class="card">
+    <label class="check"><input type="checkbox" id="extra"> I can pick up extra shifts if needed</label>
+    <div>
+      <label for="notes">Anything else? Holidays already booked, hours you want, trains you can't miss</label>
+      <textarea id="notes"></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Send it in</h2>
+    <p class="note">This page doesn't send anything by itself. Tap Send on WhatsApp and it opens a chat with Ash, message ready to go. Or copy the message and paste it wherever you normally message them.</p>
+    <p class="err" id="err" role="alert"></p>
+    <pre id="preview">Pick your name and answer each day to see your message here.</pre>
+    <div class="actions">
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Send on WhatsApp</a>
+      <button type="button" id="copy">Copy message</button>
+    </div>
+    <p class="note" id="done"></p>
+  </section>
+</main></div>
+<footer><div class="wrap">No ramen was harmed in the making of this rota. <a href="./" style="color:inherit">Christmas page</a></div></footer>
+
+<script>
+/* ===== Edit the bits in this block to change the content ===== */
+// WhatsApp number replies are sent to (country code, no + or spaces).
+const WHATSAPP="447436658055";
+const STAFF=["Koey","Zayne","Harley","Nour","Anisa","Danilo","Charlotte","Alice","Jason","Hong","Junior","Rohith","Shui","Yash","Rowan","Biliget"];
+// Add your own photos: copy them into the images folder and change src and caption below.
+const PHOTOS=[
+  {src:"images/ramen-santa.svg",alt:"A bowl of ramen in a Santa hat",cap:"Our new front-of-house manager"},
+  {src:"images/sushi-hat.svg",alt:"Sushi rolls, one in a Santa hat",cap:"Sushi team, 4pm on Christmas Eve"},
+  {src:"images/noren-calendar.svg",alt:"A December calendar covered in tinsel",cap:"The calendar, asleep"}
+];
+const TICKER=[
+  "Be honest. Saying you're free on Saturday won't make Saturday any shorter.",
+  "\"I'll be there if I'm not asleep\" is not an availability. We checked.",
+  "Ramen waits for no one. Neither does the rota.",
+  "Tell us now. Not at 4pm on the day, from a taxi.",
+  "Free all week? Wow. Please check you're not a ghost.",
+  "This form takes a minute. The group chat argument takes an hour."
+];
+let WEEKSTART=null;
+const CLOSED=[];
+const WQ={
+ 1:"Monday. The rota's favourite day to be wrong about.",
+ 2:"Tuesday. Quiet. Suspiciously quiet.",
+ 3:"Wednesday. Halfway, in spirit if not in noodles.",
+ 4:"Thursday. Practically Friday, and Friday knows it.",
+ 5:"Friday. Everyone suddenly wants ramen. Plan your stamina.",
+ 6:"Saturday. The big one. Be honest about this one.",
+ 0:"Sunday. Last day. Be kind to your feet."
+};
+const REPLIES={
+ free:["Absolute legend. We will remember this. (The rota definitely will.)","Free all day? Bold. We're writing it down.","A hero among noodles."],
+ hours:["A person of precision. We respect it.","Specific hours noted. The rota loves a plan.","Fair, and very organised."],
+ off:["Fair enough. Rest well. Don't mention it in the group chat.","Noted. Enjoy it. Eat something nice.","Understood. Take the day, you've earned it."]
+};
+const GREET=["Welcome, {n}. The noodles have been waiting.","Hi {n}. Thanks for doing this properly.","{n}! Good. You're the reason this page works.","Right, {n}. Two minutes and you're done."];
+const THANKS="Right, that's you done. Hit send. The group chat is waiting.";
+/* ===== end of content ===== */
+
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const $=id=>document.getElementById(id);
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const label=d=>DOW[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+// photos
+PHOTOS.forEach(p=>{
+  const f=document.createElement("figure");const i=document.createElement("img");
+  i.src=p.src;i.alt=p.alt||"";i.loading="lazy";
+  const c=document.createElement("figcaption");c.textContent=p.cap||"";
+  f.append(i,c);$("photos").appendChild(f);
+});
+
+// ticker
+(function(){
+  const t=$("ticker");let i=Math.floor(Math.random()*TICKER.length);t.textContent=TICKER[i];
+  setInterval(()=>{t.classList.add("fade");setTimeout(()=>{i=(i+1)%TICKER.length;t.textContent=TICKER[i];t.classList.remove("fade");},400);},6500);
+})();
+
+// days
+let days=[];
+function buildWeek(start){
+  WEEKSTART=start;days=[];$("weeks").textContent="";
+  const card=document.createElement("section");card.className="card";
+  const end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6);
+  const head=document.createElement("div");head.className="wk";
+  const h=document.createElement("h2");h.textContent="Week of "+label(start);
+  const r=document.createElement("span");r.textContent=label(start)+" to "+label(end);head.append(h,r);card.appendChild(head);
+  for(let i=0;i<7;i++){
+    const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);const k=key(d);const id="d"+k;
+    const row=document.createElement("div");row.className="day";
+    const dh=document.createElement("div");dh.className="dh";
+    const dn=document.createElement("span");dn.className="dn";dn.textContent=label(d);
+    const st=document.createElement("span");st.className="state";
+    dh.append(dn,st);row.appendChild(dh);
+    const q=document.createElement("p");q.className="quip";q.textContent=WQ[d.getDay()];row.appendChild(q);
+    const sel=document.createElement("select");sel.id=id;sel.setAttribute("aria-label","Availability for "+label(d));
+    [["","Choose"],["free","Free, any time"],["hours","Only certain hours"],["off","Can't work"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;sel.appendChild(o);});
+    const times=document.createElement("div");times.className="times";times.hidden=true;
+    times.innerHTML='<div><label for="'+id+'-f">From</label><input type="time" id="'+id+'-f" value="12:00"></div><div><label for="'+id+'-t">Until</label><input type="time" id="'+id+'-t" value="22:00"></div>';
+    const rep=document.createElement("p");rep.className="reply";
+    row.append(sel,times,rep);
+    days.push({d,k,sel,times,from:times.querySelectorAll("input")[0],to:times.querySelectorAll("input")[1],st,rep,last:""});
+    card.appendChild(row);
+  }
+  $("weeks").appendChild(card);
+}
+(function(){
+  const now=new Date();const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
+  const sel=$("wkpick");
+  for(let i=0;i<8;i++){
+    const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+7*i);
+    const o=document.createElement("option");o.value=i;o.dataset.t=d.getTime();
+    o.textContent=(i===0?"This week: ":i===1?"Next week: ":"")+"Mon "+d.getDate()+" "+MON[d.getMonth()];
+    sel.appendChild(o);
+  }
+  sel.value="1";
+  buildWeek(new Date(+sel.selectedOptions[0].dataset.t));
+  sel.addEventListener("change",()=>{buildWeek(new Date(+sel.selectedOptions[0].dataset.t));build();});
+})();
+
+const who=$("who");
+STAFF.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;who.appendChild(o);});
+{const o=document.createElement("option");o.value="__other";o.textContent="Someone else";who.appendChild(o);}
+let lastWho="";
+function nameVal(){return who.value==="__other"?$("other").value.trim():who.value;}
+function lineFor(x){
+  if(x.closed)return null;
+  const v=x.sel.value;
+  if(v==="free")return label(x.d)+": free, any time";
+  if(v==="off")return label(x.d)+": can't work";
+  if(v==="hours")return label(x.d)+": "+(x.from.value||"?")+" to "+(x.to.value||"?");
+  return label(x.d)+": (not answered)";
+}
+function build(){
+  $("otherWrap").hidden=who.value!=="__other";
+  const name=nameVal();
+  if(name&&who.value!==lastWho){lastWho=who.value;$("hi").textContent=pick(GREET).replace("{n}",name);}
+  if(!name&&!who.value){$("hi").textContent="";lastWho="";}
+  days.forEach(x=>{
+    if(x.closed)return;
+    const v=x.sel.value;
+    x.times.hidden=v!=="hours";
+    x.st.textContent=v==="free"?"Free":v==="off"?"Can't work":v==="hours"?"Set hours":"";
+    x.st.className="state "+(v==="free"?"tag-free":v==="off"?"tag-off":v==="hours"?"tag-hrs":"");
+    if(v!==x.last){x.last=v;x.rep.textContent=v?pick(REPLIES[v]):"";}
+  });
+  const missing=days.filter(x=>!x.closed&&!x.sel.value).length;
+  const lines=["Weekly availability","Name: "+(name||"(not given)"),"Week of: "+label(WEEKSTART),""];
+  days.forEach(x=>{const l=lineFor(x);if(l)lines.push(l);});
+  if($("extra").checked)lines.push("","Happy to pick up extra shifts: yes");
+  if($("notes").value.trim())lines.push("","Notes: "+$("notes").value.trim());
+  const msg=lines.join("\n");
+  $("preview").textContent=msg;
+  const ready=!!name&&missing===0;
+  $("err").textContent=!name?"Choose your name first.":missing?missing+" day"+(missing>1?"s":"")+" still to answer.":"";
+  $("done").textContent=ready?THANKS:"";
+  $("wa").setAttribute("aria-disabled",ready?"false":"true");
+  $("wa").href=ready?"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg):"#";
+  return {msg,ready};
+}
+document.addEventListener("input",build);document.addEventListener("change",build);
+$("copy").addEventListener("click",async()=>{
+  const {msg,ready}=build();if(!ready)return;
+  const b=$("copy");
+  try{await navigator.clipboard.writeText(msg);b.textContent="Copied. Now paste it.";}
+  catch(e){const r=document.createRange();r.selectNodeContents($("preview"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Select and copy above";}
+  setTimeout(()=>{b.textContent="Copy message";},2600);
+});
+build();
+</script>
+</body>
+</html>
