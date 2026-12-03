@@ -51,8 +51,8 @@ pre{white-space:pre-wrap;word-break:break-word;font-family:var(--body);font-size
 
 <main>
   <header>
-    <h1>Christmas &amp; New Year availability</h1>
-    <p class="sub">Maki &amp; Ramen Leicester. Tell us when you can work from Mon 21 Dec to Sun 3 Jan. It takes about two minutes.</p>
+    <h1>Availability, 7 to 13 December</h1>
+    <p class="sub">Maki &amp; Ramen Leicester. Tell us when you can work from Mon 7 Dec to Sun 13 Dec. It takes about a minute.</p>
   </header>
 
   <section class="card">
@@ -91,10 +91,9 @@ pre{white-space:pre-wrap;word-break:break-word;font-family:var(--body);font-size
 const STAFF=["Koey","Zayne","Harley","Nour","Anisa","Danilo","Charlotte","Alice","Jason","Hong","Junior","Rohith","Shui","Yash","Rowan","Biliget"];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-// Dates are fixed: W/C 21 Dec 2026 and W/C 28 Dec 2026. Notes are expected trading, to be confirmed by the manager.
-const WEEKS=[{title:"Christmas week",range:"Mon 21 Dec to Sun 27 Dec",start:new Date(2026,11,21)},
-             {title:"New Year week",range:"Mon 28 Dec to Sun 3 Jan",start:new Date(2026,11,28)}];
-const NOTES={"2026-12-24":"Christmas Eve: expect an early finish","2026-12-25":"Christmas Day: expected closed","2026-12-26":"Boxing Day","2026-12-31":"New Year's Eve","2027-01-01":"New Year's Day"};
+// Dates are fixed: Mon 7 Dec to Sun 13 Dec 2026.
+const WEEKS=[{title:"Week of 7 December",range:"Mon 7 Dec to Sun 13 Dec",start:new Date(2026,11,7)}];
+const NOTES={};
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const label=d=>DOW[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()];
 const days=[];
@@ -107,7 +106,7 @@ WEEKS.forEach((w,wi)=>{
   for(let i=0;i<7;i++){
     const d=new Date(w.start.getFullYear(),w.start.getMonth(),w.start.getDate()+i);
     const k=key(d);const id="d"+k;
-    const closed=k==="2026-12-25";
+    const closed=false;
     const row=document.createElement("div");row.className="day";
     const dh=document.createElement("div");dh.className="dh";
     const dn=document.createElement("span");dn.className="dn";dn.textContent=label(d);
@@ -153,10 +152,8 @@ function build(){
   });
   const name=nameVal();
   const missing=days.filter(x=>!x.closed&&!x.sel.value).length;
-  const lines=["Christmas & New Year availability","Name: "+(name||"(not given)"),"",WEEKS[0].title+" (21-27 Dec)"];
-  days.slice(0,7).forEach(x=>{const l=lineFor(x);if(l)lines.push(l);});
-  lines.push("",WEEKS[1].title+" (28 Dec-3 Jan)");
-  days.slice(7).forEach(x=>{const l=lineFor(x);if(l)lines.push(l);});
+  const lines=["Availability, 7-13 Dec","Name: "+(name||"(not given)"),""];
+  days.forEach(x=>{const l=lineFor(x);if(l)lines.push(l);});
   if(notes.value.trim())lines.push("","Notes: "+notes.value.trim());
   const msg=lines.join("\n");
   preview.textContent=msg;
